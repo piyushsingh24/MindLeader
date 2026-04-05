@@ -8,7 +8,7 @@ import { LaTeXRenderer } from "@/components/LaTeXRenderer";
 import { useProctoringSession } from "@/hooks/useProctoringSession";
 import Link from "next/link";
 
-const Editor = dynamic(() => import("@monaco-editor/react"), { ssr: false });
+const Editor = dynamic(() => import("@monaco-editor/react"), { ssr: false }) as any;
 
 interface Problem {
   id: string;
@@ -250,15 +250,14 @@ export default function PracticePage() {
               theme="vs-dark"
               language={problem?.type === "code" ? "cpp" : "latex"}
               value={solution}
-              onChange={(v) => setSolution(v || "")}
+              onChange={(v: string | undefined) => setSolution(v || "")}
               options={{
                 minimap: { enabled: false },
                 fontSize: 15,
                 fontFamily: "var(--font-mono)",
                 lineNumbers: "on",
                 padding: { top: 20 },
-                wordWrap: "on",
-                backgroundColor: "#09090b"
+                wordWrap: "on"
               }}
             />
           </div>
